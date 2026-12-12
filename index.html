@@ -1,24 +1,27 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>テイワット合流戦</title><style>
 :root{color-scheme:dark;--bg:#101b24;--panel:#192b36;--border:#38505b;--gold:#eacb8a;--text:#edf3f2;--muted:#adc0c6;--mint:#9ce0cf}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#29464a 0,transparent 50%),var(--bg);color:var(--text);font:15px/1.65 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:24px 16px 56px}header{text-align:center;padding:25px 0 24px}.eyebrow{letter-spacing:.25em;font-size:11px;color:var(--gold)}h1{font-size:clamp(30px,7vw,46px);letter-spacing:.08em;margin:5px 0;font-weight:700}h2{font-size:19px;margin:0 0 12px}p{margin:8px 0}small,.muted{color:var(--muted);font-size:13px}.panel{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 10px 32px #0002}.tabs,.actions{display:flex;gap:9px;flex-wrap:wrap}.tabs button{flex:1}button,a.btn{font:inherit;font-weight:650;cursor:pointer;border:1px solid var(--border);border-radius:10px;padding:11px 14px;background:#253e49;color:var(--text);text-decoration:none;text-align:center;display:inline-block}button.primary,a.primary{background:var(--gold);color:#24221a;border-color:var(--gold)}button:disabled{opacity:.4;cursor:not-allowed}button[aria-selected=true]{background:#31564f;border-color:var(--mint);color:var(--mint)}.wide{width:100%;margin-top:12px}.regions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.check{border:1px solid var(--border);padding:10px 8px;border-radius:9px;display:flex;gap:7px;align-items:center}.check input{accent-color:#9ce0cf;width:19px;height:19px;flex-shrink:0}.setting{display:flex;align-items:center;gap:8px;margin:12px 0}input[type=checkbox]{accent-color:var(--mint)}textarea,input[type=text]{font:inherit;color:var(--text);background:#101e27;border:1px solid var(--border);border-radius:9px;padding:10px;width:100%;resize:vertical}.status{color:var(--mint);font-size:13px;overflow-wrap:anywhere}.err{color:#ffb5a9}.slot{display:grid;grid-template-columns:50px 1fr;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--border)}.slot .actions button{flex:1;font-size:13px;padding:8px}.tag{color:var(--gold);font-size:18px;font-weight:bold}.secret{letter-spacing:.16em;color:var(--muted);font-size:12px}.result h2{font-size:33px;color:var(--gold);margin:6px 0}.result{text-align:center}.map{width:100%;max-height:390px;aspect-ratio:1.3;background:#10212b;border-radius:12px;margin:12px 0;display:block}.coords{font-variant-numeric:tabular-nums;letter-spacing:.04em}.rule{border-left:2px solid var(--gold);padding-left:12px;margin:16px 0}.hidden,[hidden]{display:none!important}footer{text-align:center;color:var(--muted);font-size:12px;margin-top:28px}a{color:var(--mint)}details{margin-top:15px}summary{cursor:pointer;color:var(--mint)}:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 .mapframe{position:relative;width:100%;aspect-ratio:400/310;overflow:hidden;border-radius:12px;background:#10212b;margin:12px 0;border:1px solid var(--border)}.maptiles{position:absolute;inset:0;overflow:hidden}.maptiles img{position:absolute;display:block;max-width:none;object-fit:fill;pointer-events:none}.mapframe .map{position:absolute;inset:0;width:100%;height:100%;max-height:none;aspect-ratio:auto;margin:0;background:transparent;pointer-events:none}.mapcontrols{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}.mapcontrols button{padding:8px 12px}.maplegend{font-size:13px;color:var(--muted)}.maplegend strong{color:var(--gold)}
-</style></head><body><main><header><div class="eyebrow">TEYVAT · RENDEZVOUS</div><h1>テイワット合流戦</h1><p class="muted">4人、4つの秘密の出発地点。目指すは全員集合。</p></header>
-<nav class="tabs"><button id="hostTab" aria-selected="true">主催者 / 抽選</button><button id="playerTab" aria-selected="false">プレイヤー / 開封</button></nav>
-<section id="host"><div class="panel"><h2>01　抽選設定</h2><p id="status" class="status" role="status">データを読み込んでいます…</p><div class="actions"><button id="reload">最新データを取得</button></div><div id="regions" class="regions"></div><label class="setting"><input type="checkbox" id="distinct" checked>4人を別々の地域にする</label><label class="setting"><input type="checkbox" id="ground" checked>地下・水中・階層付き地点を除外</label><p class="muted">稲妻・ナド・クライ・スネージナヤは初期設定で除外。離島やクエスト制限の自動判定はありません。</p><button id="draw" class="primary wide" disabled>4人分の秘密の抽選を行う</button><details><summary>データ取得が失敗した場合</summary><p class="muted">下のリンクから points.json を保存して読み込むと抽選できます。</p><p><a href="https://raw.githubusercontent.com/kxxoling/genshin-map-data/main/data/teyvat/points.json" target="_blank" rel="noopener">points.json を開く</a></p><input type="file" id="import" accept=".json,application/json"></details></div>
+.roomgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.roomgrid label{display:block;margin:8px 0}.roomgrid input,.roomgrid select{font:inherit;width:100%;padding:11px;border:1px solid var(--border);background:#101e27;color:var(--text);border-radius:9px}.roomgrid button{width:100%;margin-top:10px}.roomcode{font-size:23px;letter-spacing:.12em;font-weight:700;color:var(--gold);overflow-wrap:anywhere}.roommember{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--border);padding:9px 0}.roommember span:first-child{overflow-wrap:anywhere}.roommember small{flex-shrink:0}.roomheader{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.roomheader h2{margin:0}.roomstatus{min-height:1.5em}.roomcontrols{margin-top:12px}.roomcontrols button{flex:1}.roomnotice{border-left:2px solid var(--gold);padding-left:10px}.roomtoggle{text-align:center;margin:12px 0}.roomtoggle button{font-size:13px;background:transparent}.roomgrid select{appearance:auto}@media(max-width:520px){.roomgrid{grid-template-columns:1fr}.roomgrid>div+div{border-top:1px solid var(--border);padding-top:10px}}
+</style></head><body><main><header><div class="eyebrow">TEYVAT · RENDEZVOUS</div><h1>テイワット合流戦</h1><p class="muted">2〜4人、秘密の出発地点。目指すは全員集合。</p></header>
+<section id="roomMode"><div class="panel" id="roomEntry"><h2>01　ルームを作成・参加</h2><label for="roomName" class="muted">プレイヤー名（任意）</label><input id="roomName" type="text" maxlength="24" placeholder="例：旅人" autocomplete="off"><div class="roomgrid"><div><label for="roomCapacity" class="muted">参加人数（主催者含む）</label><select id="roomCapacity"><option value="2">2人</option><option value="3">3人</option><option value="4" selected>4人</option></select><button id="createRoom" class="primary">ルームを作成</button></div><div><label for="joinCode" class="muted">ルームコード</label><input type="text" id="joinCode" maxlength="12" placeholder="12桁の英数字" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="joinRoom">ルームに参加</button></div></div><p class="muted roomnotice">ブラウザ間通信を使用します。全員が参加するまで主催者はページを開いたままにしてください。接続できない場合は従来のチケット方式も利用できます。</p></div><div id="roomLobby" class="panel" hidden><div class="roomheader"><h2>02　ルーム待機室</h2><button id="leaveRoom">退出</button></div><div id="roomRole" class="muted"></div><div id="roomCodeDisplay" class="roomcode"></div><div class="actions roomcontrols"><button id="inviteRoom">招待URLをコピー</button><button id="copyRoomCode">コードをコピー</button></div><h3 id="roomCount"></h3><div id="roomMembers"></div><p id="roomMessage" class="status"></p><p id="roomRound" class="muted"></p><button id="roomDraw" class="primary wide" hidden disabled>全員の出発地点を抽選</button><button id="showOwn" class="wide" hidden>自分の出発地点を確認</button><p class="muted">他の人の出発地点は一覧に表示されません。招待URLは参加者にだけ共有してください。</p></div><p id="roomStatus" class="status roomstatus" role="status"></p></section><div class="roomtoggle"><button id="toggleLegacy">従来のチケット方式に切り替え</button></div><nav id="legacyNav" class="tabs" hidden><button id="hostTab" aria-selected="true">主催者 / 抽選</button><button id="playerTab" aria-selected="false">プレイヤー / 開封</button></nav>
+<section id="host" hidden><div class="panel"><h2>抽選設定</h2><p id="status" class="status" role="status">データを読み込んでいます…</p><div class="actions"><button id="reload">最新データを取得</button></div><div id="regions" class="regions"></div><label class="setting"><input type="checkbox" id="distinct" checked>全員を別々の地域にする</label><label class="setting"><input type="checkbox" id="ground" checked>地下・水中・階層付き地点を除外</label><p class="muted">稲妻・ナド・クライ・スネージナヤは初期設定で除外。離島やクエスト制限の自動判定はありません。</p><button id="draw" class="primary wide" disabled>4人分の秘密の抽選を行う</button><details><summary>データ取得が失敗した場合</summary><p class="muted">下のリンクから points.json を保存して読み込むと抽選できます。</p><p><a href="https://raw.githubusercontent.com/kxxoling/genshin-map-data/main/data/teyvat/points.json" target="_blank" rel="noopener">points.json を開く</a></p><input type="file" id="import" accept=".json,application/json"></details></div>
 <div class="panel" id="envelopes" hidden><h2>02　秘密のチケット</h2><p class="muted" id="round"></p><p>結果はここには表示されません。各プレイヤーへ個別にコードを渡してください。</p><div id="slots"></div><p class="status" id="copyStatus" role="status"></p><p class="muted">公開サイトに設置した場合は専用URLもコピーできます。ローカル利用では同じHTMLファイルを4人に配布してください。</p></div></section>
-<section id="player" hidden><div class="panel"><h2>秘密のチケットを開封</h2><label for="ticket" class="muted">自分用のコードを貼り付け</label><textarea id="ticket" rows="3" placeholder="TV1.…" autocomplete="off" spellcheck="false"></textarea><button id="open" class="primary wide">自分の出発地点を見る</button><p id="playerError" class="status err" role="alert"></p></div><div id="result" class="panel result" hidden><div id="playerId" class="eyebrow"></div><h2 id="regionName"></h2><p id="locationName"></p><p id="pointInfo" class="muted coords"></p><div class="mapframe"><div id="maptiles" class="maptiles" aria-hidden="true"></div><svg id="map" class="map" viewBox="0 0 400 310" preserveAspectRatio="none" role="img" aria-label="指定ワープポイントを中央に表示した地図"></svg></div><div class="mapcontrols"><button id="zoomOut" type="button" aria-label="地図を縮小">− 広域</button><span id="zoomLevel" class="muted">標準</span><button id="zoomIn" type="button" aria-label="地図を拡大">＋ 詳細</button></div><p id="mapStatus" class="status" role="status"></p><p class="maplegend"><strong>◆ START = 指定ワープ</strong> ／ ○ = 周辺のワープポイント。北が上。<br>地形画像：HoYoverse公式マップのタイル（非公式表示）</p><a id="official" class="btn primary wide" target="_blank" rel="noopener noreferrer">公式テイワットマップで周辺を確認</a><p class="muted">外部マップでは中心指定が反映されないことがあるため、上の地形画像とSTARTの位置をゲーム内マップと照合してください。</p><button id="hide" class="wide">結果を隠す</button></div></section>
-<div class="panel"><h2>遊び方</h2><div class="rule">① 全員が自分の地点へワープ<br>② 以降はワープ禁止<br>③ 通話でヒントを出しながら全員集合！</div><p class="muted">ホストの世界で解放済みの地点だけ使用してください。抽選はブラウザ内で処理し、コードは各人の結果だけを含みます。暗号化・本人認証はないので、他人のコードを開かないルールで遊んでね。</p></div><footer>非公式ファンツール / 原神・関連データの権利はHoYoverseに帰属<br>データ提供: <a href="https://github.com/kxxoling/genshin-map-data" target="_blank" rel="noopener">genshin-map-data</a>（公式マップの非公式スナップショット）</footer></main>
+<section id="player" hidden><div id="ticketPanel" class="panel"><h2>秘密のチケットを開封</h2><label for="ticket" class="muted">自分用のコードを貼り付け</label><textarea id="ticket" rows="3" placeholder="TV1.…" autocomplete="off" spellcheck="false"></textarea><button id="open" class="primary wide">自分の出発地点を見る</button><p id="playerError" class="status err" role="alert"></p></div><div id="result" class="panel result" hidden><div id="playerId" class="eyebrow"></div><h2 id="regionName"></h2><p id="locationName"></p><p id="pointInfo" class="muted coords"></p><div class="mapframe"><div id="maptiles" class="maptiles" aria-hidden="true"></div><svg id="map" class="map" viewBox="0 0 400 310" preserveAspectRatio="none" role="img" aria-label="指定ワープポイントを中央に表示した地図"></svg></div><div class="mapcontrols"><button id="zoomOut" type="button" aria-label="地図を縮小">− 広域</button><span id="zoomLevel" class="muted">標準</span><button id="zoomIn" type="button" aria-label="地図を拡大">＋ 詳細</button></div><p id="mapStatus" class="status" role="status"></p><p class="maplegend"><strong>◆ START = 指定ワープ</strong> ／ ○ = 周辺のワープポイント。北が上。<br>地形画像：HoYoverse公式マップのタイル（非公式表示）</p><a id="official" class="btn primary wide" target="_blank" rel="noopener noreferrer">公式テイワットマップで周辺を確認</a><p class="muted">外部マップでは中心指定が反映されないことがあるため、上の地形画像とSTARTの位置をゲーム内マップと照合してください。</p><button id="hide" class="wide">結果を隠す</button></div></section>
+<div class="panel"><h2>遊び方</h2><div class="rule">① 全員が自分の地点へワープ<br>② 以降はワープ禁止<br>③ 通話でヒントを出しながら全員集合！</div><p class="muted">ホストの世界で解放済みの地点だけ使用してください。ルーム方式では主催者のブラウザが抽選し、参加者へ個別に結果を送信します。本人認証はなく、主催者の開発者ツールで抽選内容を調べることまでは防げません。チケット方式でも他人のコードを開かないルールで遊んでね。</p></div><footer>非公式ファンツール / 原神・関連データの権利はHoYoverseに帰属<br>データ提供: <a href="https://github.com/kxxoling/genshin-map-data" target="_blank" rel="noopener">genshin-map-data</a>（公式マップの非公式スナップショット）</footer></main>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), BASE='https://raw.githubusercontent.com/kxxoling/genshin-map-data/main/data/teyvat/';
 const REG={1:'モンド',2:'璃月',3:'稲妻',4:'スメール',8:'フォンテーヌ',11:'ナタ',13:'ナド・クライ',16:'スネージナヤ'}, defaults=[1,2,4,8,11];
 let points=[],locations=[],meta=null,tickets=[],loaded=false, busy=false;
 let activeResult=null,mapZoom=-1,mapGeneration=0,mapMetaPromise=null;
+let legacyMode=false,room=null,peer=null,hostConn=null,ownTicket='',epoch=0,connectTimer=null;
 for(const id of [1,2,4,8,11,3,13,16]){const l=document.createElement('label');l.className='check';const c=document.createElement('input');c.type='checkbox';c.value=id;c.checked=defaults.includes(id);c.addEventListener('change',update);l.append(c,document.createTextNode(REG[id]+' '));const s=document.createElement('small');s.id='n'+id;l.append(s);$('regions').append(l)}
 function chosen(){return [...$('regions').querySelectorAll('input:checked')].map(e=>+e.value)}
 function valid(p){return p&&p.labelId===3&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&Number.isInteger(p.id)&&REG[p.areaId]}
 function eligible(p){return !$('ground').checked||(!p.iconSign&&!p.floorId&&!p.groupId&&!p.z)}
 function pool(){let a=chosen();return points.filter(p=>a.includes(p.areaId)&&eligible(p))}
-function update(){for(const k of Object.keys(REG))$('n'+k).textContent=loaded?points.filter(p=>p.areaId===+k&&eligible(p)).length+'件':'';const p=pool();$('draw').disabled=busy||!loaded||p.length<4||($('distinct').checked&&new Set(p.map(x=>x.areaId)).size<4)}
+function update(){for(const k of Object.keys(REG))$('n'+k).textContent=loaded?points.filter(p=>p.areaId===+k&&eligible(p)).length+'件':'';const p=pool();$('draw').disabled=busy||!loaded||p.length<4||($('distinct').checked&&new Set(p.map(x=>x.areaId)).size<4);updateRoomDraw()}
 $('ground').onchange=update;$('distinct').onchange=update;
 async function json(name){const r=await fetch(BASE+name,{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
 function accept(raw){if(!Array.isArray(raw))throw Error('配列形式のpoints.jsonが必要です');const a=[...new Map(raw.filter(valid).map(p=>[p.id,p])).values()];if(a.length<4)throw Error('ワープポイントの形式または件数が不正です');points=a;loaded=true;update()}
@@ -26,7 +29,7 @@ async function load(){if(busy)return;busy=true;$('reload').disabled=true;update(
 $('reload').onclick=load;$('import').onchange=async e=>{try{if(!e.target.files[0])return;accept(JSON.parse(await e.target.files[0].text()));locations=[];meta=null;$('status').className='status';$('status').textContent='手動読み込み完了：'+points.length+'件';}catch(err){$('status').className='status err';$('status').textContent=err.message}};
 function rnd(n){if(!Number.isInteger(n)||n<1)throw Error('抽選対象不足');const a=new Uint32Array(1),max=2**32-(2**32%n);do{crypto.getRandomValues(a)}while(a[0]>=max);return a[0]%n}
 function take(a){return a.splice(rnd(a.length),1)[0]}
-function select(p,distinct){if(distinct){const ids=[...new Set(p.map(x=>x.areaId))],res=[];for(let i=0;i<4;i++){const id=take(ids);const subset=p.filter(x=>x.areaId===id);res.push(take(subset))}return res}const a=[...p];return Array.from({length:4},()=>take(a))}
+function select(p,distinct,n=4){if(!Number.isInteger(n)||n<2||n>4||p.length<n||(distinct&&new Set(p.map(x=>x.areaId)).size<n))throw Error('抽選対象が不足しています');if(distinct){const ids=[...new Set(p.map(x=>x.areaId))],res=[];for(let i=0;i<n;i++){const id=take(ids);const subset=p.filter(x=>x.areaId===id);res.push(take(subset))}return res}const a=[...p];return Array.from({length:n},()=>take(a))}
 function nearest(p){let best=null,score=Infinity;function walk(a,depth=0){for(const l of a){const b=l.bounds;if(Array.isArray(b)&&b.length===4){const [x0,y0,x1,y1]=b;const dist=Math.hypot(p.x-(x0+x1)/2,p.y-(y0+y1)/2);const inside=p.x>=x0&&p.x<=x1&&p.y>=y0&&p.y<=y1;const cost=dist+(inside?0:1000)-depth*80;if(cost<score){best=l.name;score=cost}}if(Array.isArray(l.children))walk(l.children,depth+1)}}walk(locations.filter(l=>l.areaId===p.areaId));return best||''}
 function encode(o){return 'TV1.'+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function decode(s){s=s.trim();if(!/^TV1\.[A-Za-z0-9_-]{1,20000}$/.test(s))throw Error('TV1.から始まるチケットを入力してください');const raw=atob(s.slice(4).replace(/-/g,'+').replace(/_/g,'/'));const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(raw,c=>c.charCodeAt(0))));if(o.v!==1||!Number.isInteger(o.player)||o.player<1||o.player>4||!valid(o.point)||!Array.isArray(o.near)||typeof o.round!=='string')throw Error('無効なチケットです');return o}
@@ -82,5 +85,128 @@ $('zoomOut').onclick=()=>{if(activeResult&&mapZoom>-3){mapZoom--;drawMap(activeR
 $('zoomIn').onclick=()=>{if(activeResult&&mapZoom<0){mapZoom++;drawMap(activeResult)}};
 function reveal(){hideResult();$('playerError').textContent='';try{const o=decode($('ticket').value);$('playerId').textContent=`${o.player}P / ROUND ${o.round}`;$('regionName').textContent=REG[o.point.areaId];$('locationName').textContent=o.name?'近隣地名：'+o.name+'（中国語データ）':'指定ワープポイント';$('pointInfo').textContent=`ID ${o.point.id}　X ${o.point.x.toFixed(2)} / Y ${o.point.y.toFixed(2)}`;$('official').href='https://act.hoyolab.com/ys/app/interactive-map/index.html?lang=ja-jp#/map/2?shown_types=3&center='+o.point.x.toFixed(2)+','+o.point.y.toFixed(2)+'&zoom=-1.00';activeResult=o;mapZoom=-1;$('result').hidden=false;drawMap(o);$('result').scrollIntoView({behavior:'smooth',block:'start'});}catch(e){$('playerError').textContent=e.message||'チケットを開けませんでした。'}}
 $('open').onclick=reveal;$('hide').onclick=()=>{hideResult();$('ticket').value='';if(location.hash)try{history.replaceState(null,'',location.href.split('#')[0])}catch{}};
-if(location.hash.startsWith('#TV1.')){showTab(true);$('ticket').value=location.hash.slice(1)}else load();
+
+const PREFIX='teyvat-rendezvous-room-v2-';
+function statusRoom(t,error=false){$('roomStatus').className='status roomstatus'+(error?' err':'');$('roomStatus').textContent=t}
+function roomName(){return $('roomName').value.trim().slice(0,24)||'旅人'}
+function cleanCode(s){return String(s||'').trim().toUpperCase()}
+function roomCode(){return Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>x.toString(16).padStart(2,'0')).join('').toUpperCase()}
+function clearTimer(){if(connectTimer){clearTimeout(connectTimer);connectTimer=null}}
+function setPending(p){$('createRoom').disabled=p;$('joinRoom').disabled=p;$('toggleLegacy').disabled=p}
+function send(c,o){if(!c||!c.open)return false;try{c.send(o);return true}catch{return false}}
+function closeRoom(msg='',error=false){
+  epoch++;clearTimer();const old=peer;peer=null;hostConn=null;room=null;ownTicket='';if(old)try{old.destroy()}catch{}
+  hideResult();$('ticket').value='';$('roomEntry').hidden=false;$('roomLobby').hidden=true;$('host').hidden=true;$('player').hidden=true;$('envelopes').hidden=true;setPending(false);statusRoom(msg,error);updateRoomDraw();
+  if(location.hash.startsWith('#room='))try{history.replaceState(null,'',location.href.split('#')[0])}catch{}
+}
+function roomError(t){closeRoom(t,true)}
+function currentMembers(){return room?.role==='host'?[{slot:1,name:room.name,host:true,ack:room.round||''},...[...room.guests.values()].filter(g=>g.ready).map(g=>({slot:g.slot,name:g.name,host:false,ack:g.ack||''}))].sort((a,b)=>a.slot-b.slot):room?.members||[]}
+function updateRoomDraw(){
+  const b=$('roomDraw');if(!b)return;const h=room?.role==='host';b.hidden=!h;if(!h){b.disabled=true;return}
+  const n=room.cap,p=pool(),full=currentMembers().length===n&&[...room.guests.values()].every(g=>g.ready&&g.conn.open);
+  const enough=loaded&&!busy&&p.length>=n&&(!$('distinct').checked||new Set(p.map(x=>x.areaId)).size>=n);
+  b.disabled=!full||!enough;b.textContent=room.round?'全員の出発地点を再抽選':n+'人の出発地点を抽選';
+  $('roomMessage').textContent=!full?'全員が参加するまで待機中…':!enough?'抽選対象地域・地点が不足しているか、データを読み込み中です。':'全員参加済み。抽選できます。';
+}
+function renderRoom(){
+  if(!room)return;$('roomEntry').hidden=true;$('roomLobby').hidden=false;$('roomRole').textContent=room.role==='host'?'主催者 / 1P':'参加者 / '+(room.slot||'–')+'P';$('roomCodeDisplay').textContent=room.code;
+  const members=currentMembers();$('roomCount').textContent='参加者 '+members.length+' / '+room.cap;$('roomMembers').replaceChildren();
+  for(let i=1;i<=room.cap;i++){const m=members.find(x=>x.slot===i),row=document.createElement('div'),name=document.createElement('span'),label=document.createElement('small');row.className='roommember';name.textContent=i+'P　'+(m?m.name+(m.host?'（主催者）':''):'参加待ち');label.textContent=m?(room.round&&m.ack===room.round?'結果受信済み':'接続中'):'未参加';row.append(name,label);$('roomMembers').append(row)}
+  $('roomRound').textContent=room.round?'ROUND '+room.round:'まだ抽選されていません';$('showOwn').hidden=!ownTicket;
+  if(room.role==='guest')$('roomMessage').textContent=ownTicket?'自分の出発地点を受信しました。':room.round?'結果を待っています…':'主催者の抽選を待っています…';
+  updateRoomDraw();
+}
+function stateMessage(){return {type:'state',cap:room.cap,members:currentMembers(),round:room.round||''}}
+function broadcast(){if(room?.role!=='host')return;const state=stateMessage();for(const g of room.guests.values())if(g.ready)send(g.conn,state);renderRoom()}
+function resetRound(){
+  if(room?.role!=='host')return;room.round='';ownTicket='';hideResult();$('player').hidden=true;$('ticket').value='';
+  for(const g of room.guests.values())g.ack='';broadcast();
+}
+function receiveGuest(c,e){
+  if(e!==epoch||room?.role!=='host'){c.close();return}
+  const guests=room.guests;let entry=null;
+  c.on('data',d=>{
+    if(e!==epoch||room?.role!=='host'||!d||typeof d!=='object')return;
+    if(!entry&&d.type==='hello'){
+      if(guests.size>=room.cap-1||room.round){send(c,{type:'reject',reason:room.round?'抽選済みのルームです。':'ルームは満員です。'});setTimeout(()=>c.close(),500);return}
+      const slots=new Set([...guests.values()].map(g=>g.slot));let slot=2;while(slots.has(slot))slot++;
+      entry={slot,name:String(d.name||'旅人').trim().slice(0,24)||'旅人',conn:c,ready:true,ack:''};guests.set(c.peer,entry);
+      if(!send(c,{type:'welcome',slot,cap:room.cap})){guests.delete(c.peer);entry=null;c.close();return}broadcast();
+    }else if(entry&&d.type==='ack'&&typeof d.round==='string'&&d.round===room.round){entry.ack=d.round;broadcast()}
+  });
+  const drop=()=>{if(e!==epoch||room?.role!=='host'||!entry||guests.get(c.peer)!==entry)return;guests.delete(c.peer);entry=null;if(room.round)resetRound();else broadcast();statusRoom('参加者が退出しました。必要に応じて再招待してください。')};
+  c.on('close',drop);c.on('error',()=>{drop();try{c.close()}catch{}});
+  setTimeout(()=>{if(!entry&&c.open)c.close()},12000);
+}
+function beginPeer(role,code,cap){
+  if(room||peer)return; if(typeof window.Peer!=='function'){statusRoom('通信ライブラリを読み込めませんでした。ページの再読み込み、またはチケット方式をお試しください。',true);return}
+  const e=++epoch;setPending(true);statusRoom('接続中…');ownTicket='';
+  try{
+    const p=role==='host'?new Peer(PREFIX+code,{debug:0}):new Peer({debug:0});peer=p;
+    connectTimer=setTimeout(()=>{if(e===epoch)roomError('接続がタイムアウトしました。コードや通信環境を確認して再試行してください。')},25000);
+    p.on('error',err=>{if(e!==epoch)return;if(room&&err.type==='peer-unavailable'){statusRoom('相手と接続できませんでした。',true);return}roomError(err.type==='unavailable-id'?'ルームコードが重複しました。もう一度作成してください。':err.type==='peer-unavailable'?'ルームが見つかりません。主催者の画面とコードを確認してください。':'接続に失敗しました。再試行するかチケット方式をお試しください。')});
+    p.on('disconnected',()=>{if(e!==epoch)return;statusRoom('接続サービスとの通信が切れました。復旧を試みます。',true);try{p.reconnect()}catch{roomError('通信が切れました。再参加してください。')}});
+    if(role==='host')p.on('connection',c=>receiveGuest(c,e));else p.on('connection',c=>c.close());
+    p.on('open',()=>{
+      if(e!==epoch)return;
+      if(role==='host'){
+        if(room){statusRoom('接続が復旧しました。');return}
+        clearTimer();room={role:'host',code,cap,name:roomName(),guests:new Map(),round:''};$('host').hidden=false;$('draw').hidden=true;setPending(false);$('toggleLegacy').disabled=true;statusRoom('ルームを作成しました。');renderRoom();if(!loaded&&!busy)load();
+      }else{
+        if(hostConn)return;
+        const c=p.connect(PREFIX+code,{reliable:true,serialization:'json'});hostConn=c;
+        c.on('open',()=>{if(e===epoch)send(c,{type:'hello',name:roomName()})});
+        c.on('data',d=>{
+          if(e!==epoch||!d||typeof d!=='object')return;
+          if(d.type==='reject'){roomError(String(d.reason||'参加できませんでした。'));return}
+          if(d.type==='welcome'&&!room&&Number.isInteger(d.slot)&&d.slot>=2&&d.slot<=4&&[2,3,4].includes(d.cap)&&d.slot<=d.cap){
+            clearTimer();room={role:'guest',code,cap:d.cap,slot:d.slot,members:[],round:''};setPending(false);$('toggleLegacy').disabled=true;statusRoom('ルームに参加しました。');renderRoom();return
+          }
+          if(room?.role!=='guest')return;
+          if(d.type==='state'&&Array.isArray(d.members)&&d.members.length<=4&&typeof d.round==='string'){
+            if(room.round!==d.round){ownTicket='';hideResult();$('ticket').value='';$('player').hidden=true}room.round=d.round;room.members=d.members;renderRoom();
+          }
+          if(d.type==='result'&&typeof d.ticket==='string'){
+            try{const o=decode(d.ticket);if(o.player!==room.slot||o.round!==room.round)throw Error('結果が一致しません');ownTicket=d.ticket;showMyResult();send(c,{type:'ack',round:o.round});renderRoom()}catch(err){statusRoom('抽選結果を受信できませんでした。'+err.message,true)}
+          }
+        });
+        c.on('close',()=>{if(e===epoch)roomError('主催者との接続が切れました。ルームに再参加してください。')});
+        c.on('error',()=>{if(e===epoch)roomError('主催者との通信に失敗しました。')});
+      }
+    });
+  }catch(err){roomError('接続を開始できませんでした。'+err.message)}
+}
+function showMyResult(){if(!ownTicket)return;$('player').hidden=false;$('ticketPanel').hidden=true;$('ticket').value=ownTicket;reveal()}
+function ticketFor(p,i,r){return encode({v:1,player:i,round:r,point:{id:p.id,labelId:3,x:p.x,y:p.y,areaId:p.areaId},name:nearest(p),near:points.filter(q=>q.id!==p.id&&eligible(q)&&Math.abs(q.x-p.x)<420&&Math.abs(q.y-p.y)<320).slice(0,32).map(q=>[q.x,q.y])})}
+$('roomDraw').onclick=()=>{
+  if(room?.role!=='host'||$('roomDraw').disabled)return;
+  if(room.round&&!confirm('全員の出発地点を再抽選しますか？'))return;
+  try{
+    const members=currentMembers();if(members.length!==room.cap)throw Error('全員が参加するまで待ってください');
+    const r=roundId(),picked=select(pool(),$('distinct').checked,room.cap),assigned=members.map((m,i)=>({slot:m.slot,ticket:ticketFor(picked[i],m.slot,r)}));
+    room.round=r;for(const g of room.guests.values())g.ack='';ownTicket=assigned.find(a=>a.slot===1).ticket;broadcast();
+    let ok=true;for(const g of room.guests.values()){const a=assigned.find(a=>a.slot===g.slot);if(!a||!send(g.conn,{type:'result',ticket:a.ticket}))ok=false}
+    if(!ok){resetRound();throw Error('一部の参加者に結果を送れませんでした。再抽選してください')}
+    showMyResult();renderRoom();statusRoom('抽選完了！ 全員の受信状況を確認してください。');
+  }catch(err){statusRoom(err.message,true)}
+};
+$('createRoom').onclick=()=>beginPeer('host',roomCode(),Number($('roomCapacity').value));
+$('joinRoom').onclick=()=>{const c=cleanCode($('joinCode').value);if(!/^[0-9A-F]{12}$/.test(c)){statusRoom('12桁のルームコードを入力してください。',true);return}beginPeer('guest',c,0)};
+$('joinCode').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('joinRoom').disabled)$('joinRoom').click()});
+$('leaveRoom').onclick=()=>{if(room?.role==='host'&&!confirm('ルームを終了しますか？参加者も切断されます。'))return;closeRoom('ルームから退出しました。')};
+$('showOwn').onclick=showMyResult;
+async function copyRoom(v){try{await navigator.clipboard.writeText(v);statusRoom('コピーしました。参加者へ共有してください。')}catch{prompt('コピーして参加者へ共有してください。',v)}}
+$('inviteRoom').onclick=()=>{if(room)copyRoom(location.href.split('#')[0]+'#room='+room.code)};
+$('copyRoomCode').onclick=()=>{if(room)copyRoom(room.code)};
+function setLegacy(on,player=false){
+  if(room||peer)return;legacyMode=on;$('roomMode').hidden=on;$('legacyNav').hidden=!on;$('toggleLegacy').textContent=on?'ルーム方式に戻る':'従来のチケット方式に切り替え';$('draw').hidden=!on;$('ticketPanel').hidden=!on;$('envelopes').hidden=true;hideResult();
+  if(on){showTab(player);if(!player&&!loaded&&!busy)load()}else{$('host').hidden=true;$('player').hidden=true;$('ticket').value=''}
+}
+$('toggleLegacy').onclick=()=>setLegacy(!legacyMode);
+const legacyHostClick=$('hostTab').onclick;$('hostTab').onclick=()=>{legacyHostClick();if(!loaded&&!busy)load()};
+const legacyHide=$('hide').onclick;$('hide').onclick=()=>{if(room){hideResult();$('player').hidden=true;$('ticket').value='';renderRoom()}else legacyHide()};
+if(location.hash.startsWith('#TV1.')){setLegacy(true,true);$('ticket').value=location.hash.slice(1)}else{
+  setLegacy(false);const invited=cleanCode(location.hash.startsWith('#room=')?location.hash.slice(6):'');if(/^[0-9A-F]{12}$/.test(invited)){$('joinCode').value=invited;statusRoom('招待を受け取りました。名前を入力してルームに参加してください。')}
+}
+
 </script></body></html>
